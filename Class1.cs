@@ -20,7 +20,7 @@ public class WirePlugin
         Database db = doc.Database;
 
         // STEP 1 : Select wires using crossing window
-        SelectionSet wireSet = GetWireSelectionSet(ed);
+        SelectionSet? wireSet = GetWireSelectionSet(ed);
 
         if (wireSet == null)
             return;
@@ -36,7 +36,7 @@ public class WirePlugin
 
         using (Transaction tr = db.TransactionManager.StartTransaction())
         {
-            Entity target =
+            Entity? target =
                 tr.GetObject(entRes.ObjectId, OpenMode.ForRead) as Entity;
 
             if (target == null)
@@ -51,7 +51,7 @@ public class WirePlugin
                 if (obj.ObjectId == entRes.ObjectId)
                     continue;
 
-                Entity wire =
+                Entity? wire =
                     tr.GetObject(obj.ObjectId, OpenMode.ForRead) as Entity;
 
                 if (wire == null)
@@ -72,7 +72,7 @@ public class WirePlugin
     }
 
     // WINDOW SELECTION
-    private SelectionSet GetWireSelectionSet(Editor ed)
+    private SelectionSet? GetWireSelectionSet(Editor ed)
     {
         PromptPointResult p1 =
             ed.GetPoint("\nSpecify first corner: ");
